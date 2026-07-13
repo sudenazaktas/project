@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cryptopal-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cryptopal}
+      POSTGRES_USER: ${POSTGRES_USER:-cryptopal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cryptopal123}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # DDL script runs automatically on the first container startup,
+      # creating all tables before the backend ever connects.
+      - ./cryptopal-core/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - cryptopal-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cryptopal} -d ${POSTGRES_DB:-cryptopal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: cryptopal-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cryptopal-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  cryptopal-network:
+    driver: bridge

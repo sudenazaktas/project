@@ -1,0 +1,45 @@
+# Environment variables
+.env
+
+# Java / Maven
+target/
+*.class
+*.war
+*.ear
+*.log
+# Keep the Maven wrapper (mvnw, mvnw.cmd, .mvn/) committed so the project
+# builds after a fresh clone without a local Maven install; only ignore
+# the downloaded wrapper jar.
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# Node.js
+node_modules/
+dist/
+build/
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+docker-compose.override.yml
+
+# Homework document — per assignment rules the repository must contain
+# only source code and configuration, never the assignment document itself
+CryptoPalProject.docx
+
+# Local tooling artifacts (not part of the project)
+.claude/
+.github/modernize/

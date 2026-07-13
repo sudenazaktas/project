@@ -1,0 +1,620 @@
+/* ============================================================
+   CryptoPal global styles — dark trading-dashboard theme.
+   Plain CSS (no framework) keeps the SPA dependency-free.
+   ============================================================ */
+
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-border: #232b36;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #f0b429;      /* gold — brand color */
+  --green: #2ea86f;
+  --red: #e5534b;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+}
+
+/* ---------- Generic building blocks ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.right {
+  text-align: right;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1c1500;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--panel-border);
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* Small circular loading spinner used inside buttons and the chat */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Skeleton placeholders shown during initial async loads */
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-row {
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #1b222c 25%, #222b37 50%, #1b222c 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Global toast notification (top center) */
+.toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  animation: slide-down 0.25s ease-out;
+}
+
+.toast-error { background: var(--red); color: #fff; }
+.toast-success { background: var(--green); color: #fff; }
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.form-error {
+  background: rgba(229, 83, 75, 0.12);
+  border: 1px solid rgba(229, 83, 75, 0.5);
+  color: #ff8a80;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Auth screen ---------- */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #16202e 0%, var(--bg) 60%);
+}
+
+.auth-card {
+  width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 26px;
+  margin: 0 0 6px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.auth-subtitle {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 24px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input {
+  background: #0d1117;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+/* ---------- App shell / dashboard layout ---------- */
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.balance-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 6px 14px;
+}
+
+.balance-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.balance-value {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.username {
+  color: var(--muted);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Stack the two columns on narrow screens */
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Market board ---------- */
+
+.market-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-table,
+.holdings-table,
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.market-table th,
+.holdings-table th,
+.history-table th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.market-table th.right,
+.holdings-table th.right,
+.history-table th.right {
+  text-align: right;
+}
+
+.market-table td,
+.holdings-table td,
+.history-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #1b222c;
+}
+
+.market-row {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.market-row:hover {
+  background: #1b2530;
+}
+
+.market-row:hover .trade-hint {
+  opacity: 1;
+}
+
+.trade-hint {
+  opacity: 0;
+  color: var(--accent);
+  font-size: 12.5px;
+  transition: opacity 0.12s;
+}
+
+.coin-symbol {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.coin-name {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Price cells flash green/red depending on the last tick direction */
+.price {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+
+.price-up { color: var(--green); }
+.price-down { color: var(--red); }
+
+/* ---------- Portfolio ---------- */
+
+.total-value {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.empty-note {
+  padding: 12px 4px;
+}
+
+/* ---------- Tabs (AI chat / history) ---------- */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #1e2733;
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* ---------- History table ---------- */
+
+.history-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.type-badge.buy { background: rgba(46, 168, 111, 0.15); color: var(--green); }
+.type-badge.sell { background: rgba(229, 83, 75, 0.15); color: var(--red); }
+
+/* ---------- AI chat ---------- */
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 420px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #1c1500;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.ai {
+  align-self: flex-start;
+  background: #1e2733;
+  border-bottom-left-radius: 4px;
+}
+
+/* Fallback replies (LLM unavailable) get a warning tint */
+.chat-bubble.ai.fallback {
+  border: 1px solid rgba(229, 83, 75, 0.5);
+  color: #ffb4ae;
+}
+
+.chat-bubble code {
+  background: #0d1117;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chat-input-row input {
+  flex: 1;
+}
+
+/* ---------- Trade modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+
+.modal {
+  width: 400px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 24px;
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.modal-price {
+  margin: 6px 0 16px;
+}
+
+.side-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.side-tab {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.side-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.side-tab.buy.active {
+  background: rgba(46, 168, 111, 0.15);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.side-tab.sell.active {
+  background: rgba(229, 83, 75, 0.15);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.modal-info {
+  margin-bottom: 10px;
+}
+
+.amount-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.amount-row {
+  display: flex;
+  gap: 8px;
+}
+
+.amount-row input {
+  flex: 1;
+}
+
+.modal-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+  padding: 12px 14px;
+  background: #0d1117;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.btn-execute {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.btn-execute.buy {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-execute.sell {
+  background: var(--red);
+  color: #fff;
+}
